@@ -1,0 +1,12 @@
+study = PROST-02
+specimen: PC-014
+type: cells
+subject 7B, male
+diagnosis C61
+method: Raman spectroscopy
+system: inVia
+excitation 532 nm, 25 mW
+objective 100x
+int. time 10 s
+accumulations: 5
+measured on 7 May 2024

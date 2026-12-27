@@ -1,0 +1,17 @@
+{
+    "PROJECT.project_id": "BREAST-01",
+    "SAMPLE.sample_id": "S001",
+    "SAMPLE.SAMPLE_INFO.sample_type": "Tissue",
+    "SAMPLE.SAMPLE_DONOR.donor_id": "D001",
+    "SAMPLE.SAMPLE_DONOR.donor_sex": "Female",
+    "SAMPLE.SAMPLE_DONOR.diagnosis_code": "C50",
+    "SAMPLE.SAMPLE_EVENT.event_date": "2024-03-12",
+    "ENTRY.raman_experiment_type": "Raman spectroscopy",
+    "ENTRY.instrument.name": "LabRAM HR",
+    "ENTRY.instrument.laser.wavelength": "785",
+    "ENTRY.instrument.laser.power": "10",
+    "ENTRY.instrument.optical_system.lens": "50x",
+    "ENTRY.measurement.substrate": "CaF2",
+    "ENTRY.measurement.exposure_time": "5",
+    "ENTRY.measurement.accumulation_count": "3"
+}

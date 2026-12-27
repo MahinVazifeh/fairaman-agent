@@ -1,0 +1,14 @@
+Proj. code: BREAST-01
+Sample ID: S001
+material: tissue
+Pat. no: D001
+sex: F
+ICD-10: C50
+technique: Raman spectroscopy
+Spectrometer: LabRAM HR
+Laser: 785nm
+P (mW): 10
+Obj.: 50x
+slide: CaF2
+acquired 5 sec, 3 scans
+date: 12 March 2024

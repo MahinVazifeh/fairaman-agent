@@ -1,0 +1,17 @@
+{
+    "PROJECT.project_id": "PROST-02",
+    "SAMPLE.sample_id": "PC-014",
+    "SAMPLE.SAMPLE_INFO.sample_type": "Cells",
+    "SAMPLE.SAMPLE_DONOR.donor_id": "7B",
+    "SAMPLE.SAMPLE_DONOR.donor_sex": "Male",
+    "SAMPLE.SAMPLE_DONOR.diagnosis_code": "C61",
+    "SAMPLE.SAMPLE_EVENT.event_date": "2024-05-07",
+    "ENTRY.raman_experiment_type": "Raman spectroscopy",
+    "ENTRY.instrument.name": "inVia",
+    "ENTRY.instrument.laser.wavelength": "532",
+    "ENTRY.instrument.laser.power": "25",
+    "ENTRY.instrument.optical_system.lens": "100x",
+    "ENTRY.measurement.substrate": "",
+    "ENTRY.measurement.exposure_time": "10",
+    "ENTRY.measurement.accumulation_count": "5"
+}
