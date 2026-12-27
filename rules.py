@@ -1,3 +1,5 @@
+from datetime import datetime
+
 # Field path: (smallest value, largest value, unit)
 NUMBER_RULES = {
     "ENTRY.instrument.laser.wavelength": (200, 1100, "nm"),
@@ -11,17 +13,12 @@ ALLOWED_VALUES = {
     "SAMPLE.SAMPLE_INFO.sample_source": ["Human", "Animal", "Environment", "Cell culture", "Synthetic"],
 }
 
-def clean_values(fields):
-    """Return a copy of fields with capital letters and extra spaces fixed."""
-    cleaned = fields.copy()
-
-    for path, allowed in ALLOWED_VALUES.items():
-        value = fields.get(path, "").strip()
-        for word in allowed:
-            if value.lower() == word.lower():
-                cleaned[path] = word
-
-    return cleaned
+# Field path: (Python date format, format shown to the LLM)
+DATE_RULES = {
+    "SAMPLE.SAMPLE_INFO.sample_creation_date": ("%Y-%m-%d", "YYYY-MM-DD"),
+    "SAMPLE.SAMPLE_EVENT.event_date": ("%Y-%m-%d", "YYYY-MM-DD"),
+    "ENTRY.start_time": ("%Y-%m-%dT%H:%M:%S", "YYYY-MM-DDTHH:MM:SS"),
+}
 
 def check_values(fields):
     """Return a list of error messages. An empty list means no errors."""
@@ -49,6 +46,16 @@ def check_values(fields):
         if value not in allowed:
             errors.append(f"{path}: '{value}' is not allowed. Use one of: {', '.join(allowed)}.")
     
+    for path, (date_format, shown_format) in DATE_RULES.items():
+        value = fields.get(path, "")
+        if value == "":
+            continue
+
+        try:
+            datetime.strptime(value, date_format)
+        except ValueError:
+            errors.append(f"{path}: '{value}' is not a valid date. Use the format {shown_format}.")
+    
     return errors
 
 
@@ -57,10 +64,8 @@ if __name__ == "__main__":
         "ENTRY.instrument.laser.wavelength": "banana",
         "ENTRY.measurement.exposure_time": "-5",
         "ENTRY.measurement.accumulation_count": "3",
-        "SAMPLE.SAMPLE_DONOR.donor_sex": "female",
+        "SAMPLE.SAMPLE_DONOR.donor_sex": "blue",
+        "SAMPLE.SAMPLE_EVENT.event_date": "32/13/2024",
     }
-    cleaned = clean_values(example)
-    print("Sex after cleaning:", cleaned["SAMPLE.SAMPLE_DONOR.donor_sex"])
-
-    for error in check_values(cleaned):
+    for error in check_values(example):
         print(error)
