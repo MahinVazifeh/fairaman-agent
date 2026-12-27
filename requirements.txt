@@ -1,0 +1,2 @@
+fairaman==1.6.0
+ollama==0.6.5
